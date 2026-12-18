@@ -2,7 +2,7 @@
 
 import Reveal from "@/components/ui/Reveal";
 import { previewField as f } from "@/theme/preview";
-import { COLUMN, CONDENSED, LABEL } from "./styles";
+import { COLUMN, CONDENSED, GLASS, LABEL } from "./styles";
 import { useMotion } from "./useMedia";
 
 const FILL = "absolute inset-0 h-full w-full object-cover saturate-[.8]";
@@ -29,7 +29,7 @@ export default function FieldReel() {
                   <img src={feed.poster} alt={feed.alt} className={FILL} />
                 )}
                 <figcaption
-                  className={`${LABEL} absolute inset-x-0 bottom-0 flex justify-between gap-2 bg-gradient-to-t from-night/90 to-transparent px-3 pb-3 pt-10 text-[10px] tracking-[0.16em] text-bone-soft`}
+                  className={`${LABEL} ${GLASS} absolute inset-x-2 bottom-2 flex justify-between gap-2 px-2.5 py-2 text-[10px] tracking-[0.16em] text-bone-soft`}
                 >
                   <span>{feed.num}</span>
                   <span className="text-right">{feed.label}</span>

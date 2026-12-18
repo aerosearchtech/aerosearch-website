@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { previewStack as s } from "@/theme/preview";
 import ChapterVisual from "./ChapterVisual";
-import { COLUMN, CONDENSED, LABEL } from "./styles";
+import { COLUMN, CONDENSED, GLASS, LABEL } from "./styles";
 import { useMedia } from "./useMedia";
 
 const WIDE = "(min-width: 1024px)";
@@ -81,7 +81,7 @@ export default function Stack() {
             <div>
               <div className={`${PLATE} sticky top-[calc(50vh-224px)] h-[520px]`}>
                 <ChapterVisual index={active} />
-                <p className={`${LABEL} pointer-events-none absolute bottom-5 left-6 text-[11px] text-bone-muted`}>
+                <p className={`${LABEL} ${GLASS} pointer-events-none absolute bottom-5 left-5 px-3 py-2 text-[11px] text-bone-soft`}>
                   {s.illustrative} · {pad(active + 1)} / {pad(s.chapters.length)}
                 </p>
               </div>

@@ -344,6 +344,18 @@ export const press = {
     heading: "Seen elsewhere",
     items: [
       {
+        title: "Aerosearch Technologies at Slush, Helsinki",
+        src: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7535939331287449600",
+        href: "https://www.linkedin.com/posts/aerosearchtech_slush-helsinki-nordics-activity-7535939331287449600-yph9",
+        caption: "LinkedIn · Aerosearch Technologies",
+      },
+      {
+        title: "IITM Incubation Cell on the Boeing BUILD 5.0 win",
+        src: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7525510239211958272",
+        href: "https://www.linkedin.com/posts/iitm-incubation-cell_build-aerosearch-iitmic-activity-7525510239211958272-1EXu",
+        caption: "LinkedIn · IITM Incubation Cell",
+      },
+      {
         title: "JITO JIIF on Aerosearch Technologies at ILLUMIN8",
         src: "https://www.instagram.com/reel/DX6kKTWIdWl/embed",
         href: "https://www.instagram.com/reel/DX6kKTWIdWl/",
