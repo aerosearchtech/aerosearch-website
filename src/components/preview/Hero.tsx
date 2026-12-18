@@ -13,7 +13,7 @@ export default function Hero() {
     <section id="top" className="overflow-hidden border-b border-line bg-night">
       <div className="relative">
         <HeroVideo />
-        <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-night/30 to-transparent max-md:bg-gradient-to-b max-md:from-night/90 max-md:via-night/10 max-md:to-night/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/55 to-night/10 max-md:bg-gradient-to-b max-md:from-night/90 max-md:via-night/10 max-md:to-night/90" />
         <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-transparent to-transparent max-md:hidden" />
 
         <div
@@ -43,26 +43,23 @@ export default function Hero() {
               ))}
               <span className="block text-survey">{h.accent}</span>
             </h1>
-            <div
-              className={`${GLASS} mt-8 max-w-[600px] p-6 max-md:mt-auto md:p-7`}
-            >
-              <p className="text-lg leading-relaxed text-bone-soft max-md:text-base md:text-[19px]">
-                {h.body}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href={h.primary.href}
-                  className="bg-bone px-7 py-[18px] text-[15px] font-semibold text-night transition-colors hover:bg-survey"
-                >
-                  {h.primary.label}
-                </a>
-                <a
-                  href={h.secondary.href}
-                  className="border border-bone/40 bg-bone/5 px-7 py-[18px] text-[15px] text-bone transition-colors hover:border-bone"
-                >
-                  {h.secondary.label} →
-                </a>
-              </div>
+            <p className="mt-8 max-w-[560px] text-lg leading-relaxed text-bone-soft max-md:mt-auto max-md:text-base md:text-[19px]">
+              {h.body}
+            </p>
+            {/* Frosted buttons: the footage shows through without competing with the copy. */}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={h.primary.href}
+                className="bg-bone/85 px-7 py-[18px] text-[15px] font-semibold text-night backdrop-blur-xl transition-colors hover:bg-survey"
+              >
+                {h.primary.label}
+              </a>
+              <a
+                href={h.secondary.href}
+                className={`${GLASS} px-7 py-[18px] text-[15px] text-bone transition-colors hover:bg-night/60`}
+              >
+                {h.secondary.label} →
+              </a>
             </div>
           </div>
         </div>
