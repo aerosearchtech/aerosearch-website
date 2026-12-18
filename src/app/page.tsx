@@ -1,34 +1,35 @@
-import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ClearanceRail from "@/components/ui/ClearanceRail";
-import PartnerMarquee from "@/components/ui/PartnerMarquee";
-import Hero from "@/components/sections/Hero";
-import Crisis from "@/components/sections/Crisis";
-import Approach from "@/components/sections/Approach";
-import Technology from "@/components/sections/Technology";
-import Horizon from "@/components/sections/Horizon";
-// import Press from "@/components/sections/Press";
-import Mission from "@/components/sections/Mission";
 import Contact from "@/components/sections/Contact";
+import Horizon from "@/components/sections/Horizon";
+import PartnerMarquee from "@/components/ui/PartnerMarquee";
+import ClearLandMine from "@/components/preview/ClearLandMine";
+import FieldReel from "@/components/preview/FieldReel";
+import Hero from "@/components/preview/Hero";
+import PressWithEmbeds from "@/components/preview/PressWithEmbeds";
+import PreviewNav from "@/components/preview/PreviewNav";
+import Stack from "@/components/preview/Stack";
+import Statement from "@/components/preview/Statement";
+import "@fontsource/barlow-condensed/500.css";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
 
+/**
+ * Home page, redesign. Its own sections live in components/preview (named for
+ * where it was first reviewed); the rest are shared with the previous design,
+ * which is kept unlisted at /preview for comparison.
+ */
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <ClearanceRail />
+      <PreviewNav />
       <main>
         <Hero />
-        {/* What the company builds comes before any one thing it is built into.
-            Crisis and Approach are the ClearLandMine block — the one programme
-            discussed in the open — and Mission closes it by saying why. */}
-        <Technology />
-        <Crisis />
-        <Approach />
-        <Mission />
+        <Statement />
+        <Stack />
+        <ClearLandMine />
+        <FieldReel />
         <Horizon />
-        {/* Press & milestones — held back for now. Restoring it also needs its
-            nav and footer links uncommented in content.ts. */}
-        {/* <Press /> */}
+        <PressWithEmbeds />
         <PartnerMarquee />
         <Contact />
       </main>

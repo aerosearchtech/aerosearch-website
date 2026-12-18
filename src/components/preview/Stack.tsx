@@ -39,7 +39,7 @@ export default function Stack() {
   return (
     <section id={s.id} className="border-y border-line bg-soil">
       <div className={`${COLUMN} py-24 md:py-32`}>
-        <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-16">
           <h2 className={`${CONDENSED} text-[clamp(48px,6vw,96px)] leading-[0.9] text-bone`}>
             {s.title.map((line) => (
               <span key={line} className="block">
@@ -47,7 +47,6 @@ export default function Stack() {
               </span>
             ))}
           </h2>
-          <p className="max-w-[380px] leading-relaxed text-bone-muted">{s.note}</p>
         </div>
 
         <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">

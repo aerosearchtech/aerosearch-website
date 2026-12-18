@@ -13,7 +13,6 @@ export default function ClearLandMine() {
         <h2 className={`${CONDENSED} max-w-[1000px] text-[clamp(48px,6vw,96px)] leading-[0.9] text-bone`}>
           {crisis.title}
         </h2>
-        <p className="mt-10 max-w-[620px] text-lg leading-relaxed text-bone-muted">{crisis.body}</p>
       </Reveal>
 
       {/* The globe says where; the 2x2 figures beside it say how much. */}
@@ -35,10 +34,9 @@ export default function ClearLandMine() {
       <p className="mt-4 font-mono text-[11px] text-bone-faint">{crisis.source}</p>
 
       <Reveal>
-        <div className="mt-28 flex flex-wrap items-end justify-between gap-6">
-          <h3 className={`${CONDENSED} text-[clamp(40px,4.5vw,72px)] text-bone`}>{approach.title}</h3>
-          <p className="max-w-[420px] leading-relaxed text-bone-muted">{approach.body}</p>
-        </div>
+        <h3 id={approach.id} className={`${CONDENSED} mt-28 scroll-mt-24 text-[clamp(40px,4.5vw,72px)] text-bone`}>
+          {approach.title}
+        </h3>
       </Reveal>
       <ol className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
         {approach.steps.map((s, i) => (
@@ -48,7 +46,6 @@ export default function ClearLandMine() {
                 0{i + 1} · {s.step}
               </span>
               <span className={`${CONDENSED} text-[32px] font-semibold leading-none text-bone`}>{s.title}</span>
-              <span className="text-[15px] text-bone-muted">{s.note}</span>
             </li>
           </Reveal>
         ))}

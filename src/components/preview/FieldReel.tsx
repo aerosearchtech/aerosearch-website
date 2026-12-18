@@ -13,10 +13,7 @@ export default function FieldReel() {
   return (
     <section id={f.id} className="border-y border-line bg-soil">
       <div className={`${COLUMN} py-24 md:py-32`}>
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <h2 className={`${CONDENSED} text-[clamp(48px,6vw,96px)] text-bone`}>{f.title}</h2>
-          <p className="max-w-[420px] leading-relaxed text-bone-muted">{f.body}</p>
-        </div>
+        <h2 className={`${CONDENSED} mb-14 text-[clamp(48px,6vw,96px)] text-bone`}>{f.title}</h2>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {f.feeds.map((feed, i) => (

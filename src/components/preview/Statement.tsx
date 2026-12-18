@@ -12,7 +12,6 @@ export default function Statement() {
         <p className={`${CONDENSED} max-w-[1180px] text-[clamp(40px,5.2vw,80px)] font-medium leading-[1.02] text-bone`}>
           {lead}, <span className="text-stone">{rest}</span>
         </p>
-        <p className="mt-12 max-w-[560px] text-lg leading-relaxed text-bone-muted">{m.body}</p>
       </Reveal>
     </section>
   );

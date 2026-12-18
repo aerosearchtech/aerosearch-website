@@ -1,11 +1,8 @@
 /**
- * Copy and media for the redesign preview at /preview.
+ * Copy and media for the home page redesign (first reviewed at /preview).
  *
- * The preview is a side-by-side candidate for the home page, unlisted and kept
- * out of search. Wherever the live page already says something, this file
- * re-exports it rather than restating it, so the two can only differ in layout.
- * Removing the preview is this file, src/app/preview, src/components/preview
- * and public/preview.
+ * Wherever the previous design already says something, this file re-exports
+ * it rather than restating it, so the two can only differ in layout.
  */
 import { approach, brand, crisis, hero, mission, technology } from "@/theme/content";
 
@@ -33,7 +30,7 @@ export type PreviewChapter = {
 
 export const previewNav = {
   links: [
-    { label: "Technology", href: "#stack" },
+    { label: "Technology", href: "#technology" },
     { label: brand.product, href: "#clearlandmine" },
     { label: "Field", href: "#field" },
     { label: "Press", href: "#press" },
@@ -47,7 +44,7 @@ export const previewHero = {
   lines: ["Autonomous", "threat"],
   accent: "prediction.",
   body: hero.body,
-  primary: { label: "Our technology", href: "#stack" },
+  primary: { label: "Our technology", href: "#technology" },
   secondary: { label: "Watch it fly", href: "#field" },
   feed: { num: "Feed 01", status: "Field trial · India" },
   video: {
@@ -67,9 +64,8 @@ export const previewHero = {
 export const previewMission = mission;
 
 export const previewStack = {
-  id: "stack",
+  id: "technology",
   title: ["Intelligence for", "the missions", "that matter."],
-  note: technology.note,
   chapters: technology.items satisfies readonly PreviewChapter[],
   services: [
     { domain: "Land", name: "Army" },
@@ -92,7 +88,6 @@ export const previewClearLandMine = {
 export const previewField = {
   id: "field",
   title: "From the field.",
-  body: "Flight trials over grass, sand and broken ground. Every frame here is our own aircraft - nothing rendered.",
   feeds: [
     { num: "Feed 02", label: "Dusk sortie", src: `${MEDIA}/feeds/feed-02.mp4`, poster: `${MEDIA}/feeds/feed-02.jpg`, alt: "Hexacopter in flight over open ground at dusk" },
     { num: "Feed 03", label: "Broken ground", src: `${MEDIA}/feeds/feed-03.mp4`, poster: `${MEDIA}/feeds/feed-03.jpg`, alt: "Hexacopter over a rutted dirt track" },
