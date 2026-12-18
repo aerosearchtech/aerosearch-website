@@ -3,7 +3,10 @@ import { previewStack } from "@/theme/preview";
 import FusionDiagram from "./FusionDiagram";
 import { CONDENSED, LABEL } from "./styles";
 
-/** The picture for one chapter: the live formation, the fusion trace, then two typographic plates. */
+/**
+ * The picture for one capability, by its position in `technology.items`: the
+ * live formation, the fusion trace, then two typographic plates.
+ */
 export default function ChapterVisual({ index }: { index: number }) {
   const { services, sectors } = previewStack;
 

@@ -66,7 +66,9 @@ export const previewMission = mission;
 export const previewStack = {
   id: "technology",
   title: ["Intelligence for", "the missions", "that matter."],
-  chapters: technology.items satisfies readonly PreviewChapter[],
+  /** The two capabilities read by scrolling; the other two close the page as `reach`. */
+  chapters: technology.items.slice(0, 2) satisfies readonly PreviewChapter[],
+  reach: technology.items.slice(2) satisfies readonly PreviewChapter[],
   services: [
     { domain: "Land", name: "Army" },
     { domain: "Air", name: "Air Force" },

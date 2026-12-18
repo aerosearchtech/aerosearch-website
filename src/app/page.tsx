@@ -7,6 +7,7 @@ import FieldReel from "@/components/preview/FieldReel";
 import Hero from "@/components/preview/Hero";
 import PressWithEmbeds from "@/components/preview/PressWithEmbeds";
 import PreviewNav from "@/components/preview/PreviewNav";
+import Reach from "@/components/preview/Reach";
 import Stack from "@/components/preview/Stack";
 import Statement from "@/components/preview/Statement";
 import "@fontsource/barlow-condensed/500.css";
@@ -30,6 +31,7 @@ export default function Home() {
         <FieldReel />
         <Horizon />
         <PressWithEmbeds />
+        <Reach />
         <PartnerMarquee />
         <Contact />
       </main>
