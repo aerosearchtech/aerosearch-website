@@ -1,3 +1,4 @@
+import GlobeMount from "@/components/three/GlobeMount";
 import Reveal from "@/components/ui/Reveal";
 import { previewClearLandMine as c } from "@/theme/preview";
 import { COLUMN, CONDENSED, LABEL } from "./styles";
@@ -15,16 +16,22 @@ export default function ClearLandMine() {
         <p className="mt-10 max-w-[620px] text-lg leading-relaxed text-bone-muted">{crisis.body}</p>
       </Reveal>
 
-      <dl className="mt-20 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
-        {crisis.stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 80} className="bg-night">
-            <div className="flex h-full flex-col gap-4 p-6 md:p-8">
-              <dt className={`${CONDENSED} order-1 text-[clamp(56px,6.5vw,96px)] leading-none text-bone`}>{s.value}</dt>
-              <dd className="order-2 text-[15px] leading-snug text-bone-muted">{s.label}</dd>
-            </div>
-          </Reveal>
-        ))}
-      </dl>
+      {/* The globe says where; the 2x2 figures beside it say how much. */}
+      <div className="mt-20 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <Reveal className="mx-auto w-full max-w-md lg:max-w-none">
+          <GlobeMount />
+        </Reveal>
+        <dl className="grid grid-cols-2 gap-px border border-line bg-line">
+          {crisis.stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 80} className="bg-night">
+              <div className="flex h-full flex-col gap-4 p-6 md:p-8">
+                <dt className={`${CONDENSED} text-[clamp(48px,5vw,80px)] leading-none text-bone`}>{s.value}</dt>
+                <dd className="text-[15px] leading-snug text-bone-muted">{s.label}</dd>
+              </div>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
       <p className="mt-4 font-mono text-[11px] text-bone-faint">{crisis.source}</p>
 
       <Reveal>
