@@ -23,6 +23,10 @@ export const colors = {
   bone: "#EDE7DD",
   boneMuted: "#9C9489",
   boneFaint: "#5E574E",
+  // Reading text laid over footage, where boneMuted is too dim to hold.
+  boneSoft: "#D6CEC2",
+  // Second voice in display type: large enough to pass contrast where boneFaint is not.
+  stone: "#6E665B",
 
   // Signal — marker red. Contamination, detection, live hazard only.
   signal: "#E4462B",

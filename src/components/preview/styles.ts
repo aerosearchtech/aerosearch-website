@@ -1,0 +1,10 @@
+/** Type roles shared by the preview sections. */
+
+/** Condensed capitals: every headline and figure on the preview. */
+export const CONDENSED = "font-condensed font-bold uppercase leading-[0.88]";
+
+/** Mono micro-label: kickers, feed captions, sources. */
+export const LABEL = "font-mono text-xs uppercase tracking-[0.22em]";
+
+/** Constrained column, a little wider than `.shell` for the larger type. */
+export const COLUMN = "mx-auto w-full max-w-[1360px] px-6 md:px-10";

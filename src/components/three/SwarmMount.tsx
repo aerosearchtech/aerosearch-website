@@ -10,7 +10,10 @@ const SwarmScene = dynamic(() => import("./SwarmScene"), {
   loading: () => <LogoSpinner />,
 });
 
-export default function SwarmMount() {
+const FRAME = "relative aspect-[4/3] w-full border border-line bg-night sm:aspect-[16/9] lg:aspect-[21/9]";
+
+/** `className` replaces the default frame, for hosts that size the scene themselves. */
+export default function SwarmMount({ className = FRAME }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -26,10 +29,7 @@ export default function SwarmMount() {
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className="relative aspect-[4/3] w-full border border-line bg-night sm:aspect-[16/9] lg:aspect-[21/9]"
-    >
+    <div ref={ref} className={className}>
       <SwarmScene frameloop={visible ? "always" : "never"} />
     </div>
   );

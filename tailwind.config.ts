@@ -13,6 +13,8 @@ const config: Config = {
         bone: colors.bone,
         "bone-muted": colors.boneMuted,
         "bone-faint": colors.boneFaint,
+        "bone-soft": colors.boneSoft,
+        stone: colors.stone,
         signal: colors.signal,
         "signal-dim": colors.signalDim,
         survey: colors.survey,
@@ -23,6 +25,8 @@ const config: Config = {
         display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
         mark: ["var(--font-mark)", "var(--font-sans)", "sans-serif"],
+        // Self-hosted by @fontsource in the preview layout; condensed capitals for display.
+        condensed: ['"Barlow Condensed"', "var(--font-sans)", "sans-serif"],
       },
       letterSpacing: {
         label: "0.2em",

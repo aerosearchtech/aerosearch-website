@@ -2,10 +2,16 @@ import { brand } from "@/theme/content";
 import Logo from "./Logo";
 
 /** Shared Aerosearch lockup for the navbar, footer, and demo index. */
-export default function Wordmark({ className = "" }: { className?: string }) {
+export default function Wordmark({
+  className = "",
+  href = "/#top",
+}: {
+  className?: string;
+  href?: string;
+}) {
   return (
     <a
-      href="/#top"
+      href={href}
       className={`inline-flex shrink-0 items-center gap-2 text-bone sm:gap-2.5 ${className}`}
       aria-label={`${brand.full} home`}
     >
