@@ -3,7 +3,7 @@
 import Reveal from "@/components/ui/Reveal";
 import { previewField as f } from "@/theme/preview";
 import { COLUMN, CONDENSED, LABEL } from "./styles";
-import { useMotion } from "./useMotion";
+import { useMotion } from "./useMedia";
 
 const FILL = "absolute inset-0 h-full w-full object-cover saturate-[.8]";
 

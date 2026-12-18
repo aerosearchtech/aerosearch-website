@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { previewHero, type PreviewClip } from "@/theme/preview";
-import { useMotion } from "./useMotion";
+import { previewHero } from "@/theme/preview";
+import { useMedia, useMotion } from "./useMedia";
 
 const PHONE = "(max-width: 767px)";
 const FILL = "absolute inset-0 h-full w-full object-cover";
@@ -15,15 +14,8 @@ const FILL = "absolute inset-0 h-full w-full object-cover";
 export default function HeroVideo() {
   const { desktop, mobile } = previewHero.video;
   const motion = useMotion();
-  const [clip, setClip] = useState<PreviewClip | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia(PHONE);
-    const pick = () => setClip(mq.matches ? mobile : desktop);
-    pick();
-    mq.addEventListener("change", pick);
-    return () => mq.removeEventListener("change", pick);
-  }, [desktop, mobile]);
+  const phone = useMedia(PHONE);
+  const clip = phone === null ? null : phone ? mobile : desktop;
 
   return (
     // Phones show the portrait crop at its own shape, so the aircraft (low in
