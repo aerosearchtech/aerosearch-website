@@ -1,7 +1,7 @@
 import Reveal from "@/components/ui/Reveal";
 import { previewField as f } from "@/theme/preview";
 import Loop from "./Loop";
-import { COLUMN, CONDENSED, GLASS, LABEL } from "./styles";
+import { COLUMN, CONDENSED } from "./styles";
 
 /** Six loops of our own aircraft. Reduced motion holds each on its first frame. */
 export default function FieldReel() {
@@ -15,11 +15,6 @@ export default function FieldReel() {
             <Reveal key={feed.num} delay={i * 60}>
               <figure className="relative aspect-[9/16] overflow-hidden border border-line bg-night">
                 <Loop clip={feed} alt={feed.alt} />
-                <figcaption
-                  className={`${LABEL} ${GLASS} absolute bottom-2 left-2 whitespace-nowrap px-2.5 py-2 text-[10px] tracking-[0.16em] text-bone-soft`}
-                >
-                  {feed.num}
-                </figcaption>
               </figure>
             </Reveal>
           ))}

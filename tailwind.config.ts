@@ -63,6 +63,11 @@ const config: Config = {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        // One headline letter rising out of its line's mask.
+        "letter-rise": {
+          from: { opacity: "0", transform: "translateY(105%)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.7s cubic-bezier(0.16,1,0.3,1) both",
@@ -73,6 +78,7 @@ const config: Config = {
         // `both` keeps it invisible through the delay, so a scene that arrives
         // quickly never flashes a loader on its way in.
         "hold-in": "hold-in 0.35s ease-out 0.25s both",
+        "letter-rise": "letter-rise 0.9s cubic-bezier(0.16,1,0.3,1) both",
         // Slide change in the deck viewer: the same fade, without the wait.
         "slide-in": "hold-in 0.3s ease-out both",
       },

@@ -1,5 +1,6 @@
 import { previewHero } from "@/theme/preview";
 import HeroVideo from "./HeroVideo";
+import RiseText from "./RiseText";
 import { COLUMN, CONDENSED, GLASS, LABEL } from "./styles";
 
 /**
@@ -29,28 +30,17 @@ export default function Hero() {
         </div>
 
         <div
-          className={`${COLUMN} relative flex min-h-[min(880px,calc(100svh-72px))] items-end max-md:min-h-[980px] max-md:items-stretch`}
+          className={`${COLUMN} relative flex min-h-[min(880px,calc(100svh-72px))] items-end max-md:min-h-[177.78vw] max-md:items-stretch`}
         >
           <div className="max-w-[820px] pb-14 pt-24 max-md:flex max-md:flex-col max-md:pb-10 max-md:pt-[72px]">
             <p className={`${LABEL} mb-8 text-survey`}>■ {h.kicker}</p>
             {/* Headline kept smaller than the footage, so the aircraft carries the screen. */}
             <h1
+              aria-label={h.lines.join(" ")}
               className={`${CONDENSED} text-[clamp(52px,6.8vw,112px)] tracking-[-0.01em] text-bone`}
             >
-              {h.lines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-              <span className="block text-survey">{h.accent}</span>
+              <RiseText lines={h.lines} accent={h.lines.length - 1} />
             </h1>
-            <p className="mt-8 max-w-[560px] text-lg leading-relaxed text-bone-soft max-md:mt-auto max-md:text-base md:text-[19px]">
-              {h.body}
-            </p>
-            <p className={`${LABEL} mt-8 text-bone-muted`}>
-              <span className="text-survey">★ </span>
-              {h.marker}
-            </p>
           </div>
         </div>
       </div>

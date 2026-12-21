@@ -22,14 +22,13 @@ export type PreviewClip = {
   readonly poster: string;
 };
 
-/** Which drawn plate a capability shows. */
-export type PreviewVisual = "swarm" | "fusion" | "gnss" | "mumt" | "services" | "sectors";
-
 export type PreviewChapter = {
   readonly title: string;
   readonly body: string;
-  readonly visual: PreviewVisual;
 };
+
+/** A closing card and the typographic plate it carries. */
+export type PreviewReach = PreviewChapter & { readonly visual: "services" | "sectors" };
 
 const feedClip = (n: string): PreviewClip => ({
   src: `${MEDIA}/feeds/feed-${n}.mp4`,
@@ -48,37 +47,36 @@ export const previewNav = {
 
 export const previewHero = {
   kicker: `${brand.product} · ${brand.location}`,
-  /** Set line by line; the last carries the accent. */
-  lines: ["Drone-based survey", "for suspected"],
-  accent: "minefields.",
-  body: `${brand.product} maps suspected hazards for specialist review before teams enter the area.`,
+  /** One word to a line; the last carries the accent. */
+  lines: ["Autonomous", "threat", "prediction."],
   feed: { num: "Feed 01", status: "Field trial · India" },
   video: {
     desktop: { src: `${MEDIA}/hero-desktop.mp4`, poster: `${MEDIA}/hero-desktop.jpg` },
     mobile: { src: `${MEDIA}/hero-mobile.mp4`, poster: `${MEDIA}/hero-mobile.jpg` },
   } satisfies Record<"desktop" | "mobile", PreviewClip>,
-  /** The one recognition set under the buttons. */
-  marker: "Boeing BUILD 2026 · Winner",
 } as const;
 
-export const previewMission = mission;
+export const previewMission = {
+  ...mission,
+  /** Set as one line; the accent closes it. */
+  title: "Yes, we are in the business of",
+  accent: "saving lives.",
+} as const;
 
 export const previewStack = {
   id: "technology",
-  title: ["Intelligence for", "the missions", "that matter."],
-  /** The capabilities read by scrolling; who it serves and where it goes close the page as `reach`. */
+  title: "Technologies",
+  /** The capabilities; who it serves and where it goes close the page as `reach`. */
   chapters: [
-    { ...technology.items[0], visual: "swarm" },
-    { ...technology.items[1], visual: "fusion" },
+    technology.items[0],
+    technology.items[1],
     {
       title: "GPS-denied navigation",
       body: "Holds position and track without satellite positioning, so the survey carries on where GPS is jammed, spoofed or absent.",
-      visual: "gnss",
     },
     {
       title: "Manned-unmanned teaming",
       body: "Aircraft that work alongside crewed platforms and ground teams, taking the dull and dangerous legs of the mission.",
-      visual: "mumt",
     },
   ] satisfies readonly PreviewChapter[],
   reach: [
@@ -86,49 +84,17 @@ export const previewStack = {
     {
       title: "Applications",
       body:
-        "Dual-use by design: humanitarian mine action first, and the same detection stack for port and logistics security, industrial site inspection, and agricultural and wildlife protection.",
+        "Dual-use by design: the same detection stack for port and logistics security, industrial site inspection, and agricultural and wildlife protection.",
       visual: "sectors",
     },
-  ] satisfies readonly PreviewChapter[],
-  /** Service insignia sit above each name. */
+  ] satisfies readonly PreviewReach[],
+  /** The three services, insignia above each name, set in one row. */
   services: [
-    { domain: "Land", name: "Army", logos: [{ src: "/logos/indian-army.png", alt: "Indian Army" }] },
-    { domain: "Air", name: "Air Force", logos: [{ src: "/logos/indian-air-force.png", alt: "Indian Air Force" }] },
-    {
-      domain: "Sea",
-      name: "Navy & Coast Guard",
-      logos: [
-        { src: "/logos/indian-navy.png", alt: "Indian Navy" },
-        { src: "/logos/indian-coast-guard.png", alt: "Indian Coast Guard" },
-      ],
-    },
-    {
-      domain: "Border",
-      name: "Paramilitary forces",
-      logos: [
-        { src: "/logos/bsf.png", alt: "Border Security Force" },
-        { src: "/logos/itbp.png", alt: "Indo-Tibetan Border Police" },
-        { src: "/logos/ssb.png", alt: "Sashastra Seema Bal" },
-        { src: "/logos/assam-rifles.png", alt: "Assam Rifles" },
-      ],
-    },
+    { domain: "Land", name: "Army", logo: "/logos/indian-army.png", alt: "Indian Army" },
+    { domain: "Air", name: "Air Force", logo: "/logos/indian-air-force.png", alt: "Indian Air Force" },
+    { domain: "Sea", name: "Navy", logo: "/logos/indian-navy.png", alt: "Indian Navy" },
   ],
-  /** The first is the lead application and is set larger. */
-  sectors: ["Humanitarian mine action", "Ports & logistics", "Industrial inspection", "Agriculture & wildlife"],
-  fusionChannels: ["Channel A", "Channel B", "Channel C", "Fused"],
-  fusionLabel: "Three noisy sensor channels merging into one clean contact",
-  gnss: {
-    label: "A planned survey track held on board after satellite positioning drops out",
-    lost: "GNSS lost",
-    planned: "Planned track",
-    held: "Held on board",
-  },
-  mumt: {
-    label: "One crewed platform tasking three aircraft and a ground team",
-    crewed: "Crewed platform",
-    team: "Ground team",
-  },
-  illustrative: "Illustrative",
+  sectors: ["Ports & logistics", "Industrial inspection", "Agriculture & wildlife"],
 } as const;
 
 export const previewClearLandMine = {
@@ -138,7 +104,7 @@ export const previewClearLandMine = {
   steps: [
     { step: "Survey", title: "The aircraft surveys the suspected area" },
     { step: "Detect", title: "AI-assisted detection flags suspected hazards" },
-    { step: "Map", title: "Flagged locations go to specialists for review" },
+    { step: "Neutralize", title: "Autonomous neutralization" },
   ],
   /** One accent per figure, in step with the stats, so the four do not read as one block. */
   statTones: [
