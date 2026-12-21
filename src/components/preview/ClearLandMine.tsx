@@ -3,9 +3,9 @@ import Reveal from "@/components/ui/Reveal";
 import { previewClearLandMine as c } from "@/theme/preview";
 import { COLUMN, CONDENSED, LABEL } from "./styles";
 
-/** The flagship programme: the scale of the problem, then the three steps that answer it. */
+/** The flagship programme: the scale of the problem, then survey, detect, map. */
 export default function ClearLandMine() {
-  const { crisis, approach } = c;
+  const { crisis, approach, steps } = c;
   return (
     <section id={c.id} className={`${COLUMN} py-28 md:py-36`}>
       <Reveal>
@@ -31,7 +31,6 @@ export default function ClearLandMine() {
           ))}
         </dl>
       </div>
-      <p className="mt-4 font-mono text-[11px] text-bone-faint">{crisis.source}</p>
 
       <Reveal>
         <h3 id={approach.id} className={`${CONDENSED} mt-28 scroll-mt-24 text-[clamp(40px,4.5vw,72px)] text-bone`}>
@@ -39,7 +38,7 @@ export default function ClearLandMine() {
         </h3>
       </Reveal>
       <ol className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
-        {approach.steps.map((s, i) => (
+        {steps.map((s, i) => (
           <Reveal key={s.step} delay={i * 90} className="bg-soil">
             <li className="flex h-full flex-col gap-4 p-8 md:p-10">
               <span className={`${LABEL} text-survey`}>
@@ -50,6 +49,7 @@ export default function ClearLandMine() {
           </Reveal>
         ))}
       </ol>
+      <p className="mt-4 font-mono text-[11px] text-bone-faint">{c.caveat}</p>
     </section>
   );
 }

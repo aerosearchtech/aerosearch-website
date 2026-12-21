@@ -68,7 +68,7 @@ export default function Stack() {
                   <p className="mt-4 max-w-[440px] text-base leading-relaxed text-bone-muted">{c.body}</p>
                   {wide === false && (
                     <div className={`${PLATE} mt-8 aspect-[4/3]`}>
-                      <ChapterVisual index={i} />
+                      <ChapterVisual chapter={c} />
                     </div>
                   )}
                 </li>
@@ -79,7 +79,7 @@ export default function Stack() {
           {wide && (
             <div>
               <div className={`${PLATE} sticky top-[calc(50vh-224px)] h-[520px]`}>
-                <ChapterVisual index={active} />
+                <ChapterVisual chapter={s.chapters[active]} />
                 <p className={`${LABEL} ${GLASS} pointer-events-none absolute bottom-5 left-5 px-3 py-2 text-[11px] text-bone-soft`}>
                   {s.illustrative} · {pad(active + 1)} / {pad(s.chapters.length)}
                 </p>

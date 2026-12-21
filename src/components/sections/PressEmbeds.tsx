@@ -44,6 +44,14 @@ export default function PressEmbeds() {
           </Reveal>
         ))}
       </div>
+      <a
+        href={press.embeds.follow.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-6 inline-block font-mono text-[11px] uppercase tracking-label text-bone-muted transition-colors hover:text-bone"
+      >
+        {press.embeds.follow.label} ↗
+      </a>
     </div>
   );
 }

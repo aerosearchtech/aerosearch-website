@@ -296,8 +296,8 @@ export type PressEmbed = {
 
 export const press = {
   id: "press",
-  kicker: "Press & milestones",
-  title: "The record so far.",
+  kicker: "Company",
+  title: "Milestones & recognition.",
   featured: {
     date: "2026-08-06",
     dateLabel: "6 August 2026",
@@ -342,6 +342,7 @@ export const press = {
    */
   embeds: {
     heading: "Seen elsewhere",
+    follow: { label: "Follow us on LinkedIn", href: "https://www.linkedin.com/company/aerosearchtech/" },
     items: [
       {
         title: "Aerosearch Technologies at Slush, Helsinki",

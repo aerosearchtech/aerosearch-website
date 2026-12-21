@@ -26,9 +26,9 @@ export default function Home() {
       <main>
         <Hero />
         <Statement />
-        <Stack />
         <ClearLandMine />
         <FieldReel />
+        <Stack />
         <Horizon />
         <PressWithEmbeds />
         <Reach />

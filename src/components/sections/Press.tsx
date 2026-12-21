@@ -2,47 +2,48 @@ import Image from "next/image";
 // import PressEmbeds from "@/components/sections/PressEmbeds";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { press, type PressItem } from "@/theme/content";
+import { press /* , type PressItem */ } from "@/theme/content";
 
-const ROW =
-  "grid gap-3 border-t border-line px-6 py-7 md:grid-cols-[7rem_1fr_12rem] md:items-baseline md:gap-8 md:px-9";
-
-/** A milestone reads the same whether or not it has a page to link out to. */
-function Milestone({ item }: { item: PressItem }) {
-  const body = (
-    <>
-      <time
-        dateTime={item.date}
-        className="font-mono text-[11px] uppercase tracking-label text-bone-faint"
-      >
-        {item.dateLabel}
-      </time>
-      <div>
-        <h4 className="text-base font-medium text-bone">{item.title}</h4>
-        {item.body && (
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-bone-muted">{item.body}</p>
-        )}
-      </div>
-      <span className="font-mono text-[10px] uppercase tracking-label text-bone-faint transition-colors group-hover:text-survey md:text-right">
-        {item.source}
-        {item.href ? " ↗" : ""}
-      </span>
-    </>
-  );
-
-  if (!item.href) return <div className={ROW}>{body}</div>;
-
-  return (
-    <a
-      href={item.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group transition-colors hover:bg-soil ${ROW}`}
-    >
-      {body}
-    </a>
-  );
-}
+// Used only by the held-back timeline below.
+// const ROW =
+//   "grid gap-3 border-t border-line px-6 py-7 md:grid-cols-[7rem_1fr_12rem] md:items-baseline md:gap-8 md:px-9";
+//
+// /** A milestone reads the same whether or not it has a page to link out to. */
+// function Milestone({ item }: { item: PressItem }) {
+//   const body = (
+//     <>
+//       <time
+//         dateTime={item.date}
+//         className="font-mono text-[11px] uppercase tracking-label text-bone-faint"
+//       >
+//         {item.dateLabel}
+//       </time>
+//       <div>
+//         <h4 className="text-base font-medium text-bone">{item.title}</h4>
+//         {item.body && (
+//           <p className="mt-2 max-w-xl text-sm leading-relaxed text-bone-muted">{item.body}</p>
+//         )}
+//       </div>
+//       <span className="font-mono text-[10px] uppercase tracking-label text-bone-faint transition-colors group-hover:text-survey md:text-right">
+//         {item.source}
+//         {item.href ? " ↗" : ""}
+//       </span>
+//     </>
+//   );
+//
+//   if (!item.href) return <div className={ROW}>{body}</div>;
+//
+//   return (
+//     <a
+//       href={item.href}
+//       target="_blank"
+//       rel="noopener noreferrer"
+//       className={`group transition-colors hover:bg-soil ${ROW}`}
+//     >
+//       {body}
+//     </a>
+//   );
+// }
 
 export default function Press() {
   const { featured } = press;
@@ -98,7 +99,7 @@ export default function Press() {
           </article>
         </Reveal>
 
-        {/* Record */}
+        {/* Record (dated timeline) — held back for now.
         <ul className="mt-px border-x border-b border-line">
           {press.items.map((item, i) => (
             <Reveal key={`${item.date}-${item.title}`} delay={i * 70}>
@@ -108,6 +109,7 @@ export default function Press() {
             </Reveal>
           ))}
         </ul>
+        */}
 
         {/* "Seen elsewhere" — held back for now. */}
         {/* <PressEmbeds /> */}

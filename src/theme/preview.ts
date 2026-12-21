@@ -4,7 +4,7 @@
  * Wherever the previous design already says something, this file re-exports
  * it rather than restating it, so the two can only differ in layout.
  */
-import { approach, brand, crisis, hero, mission, technology } from "@/theme/content";
+import { approach, brand, crisis, mission, technology } from "@/theme/content";
 
 /** Where the edited footage lives under public/. */
 const MEDIA = "/preview";
@@ -23,42 +23,45 @@ export type PreviewClip = {
   readonly poster: string;
 };
 
+/** What a capability's plate shows: a drawn visual, or a loop of our own flight footage. */
+export type PreviewVisual = "swarm" | "fusion" | "services" | "sectors" | PreviewClip;
+
 export type PreviewChapter = {
   readonly title: string;
   readonly body: string;
+  readonly visual: PreviewVisual;
 };
+
+const feedClip = (n: string): PreviewClip => ({
+  src: `${MEDIA}/feeds/feed-${n}.mp4`,
+  poster: `${MEDIA}/feeds/feed-${n}.jpg`,
+});
 
 export const previewNav = {
   links: [
-    { label: "Technology", href: "#technology" },
     { label: brand.product, href: "#clearlandmine" },
-    { label: "Field", href: "#field" },
-    { label: "Press", href: "#press" },
+    { label: "Technology", href: "#technology" },
+    { label: "Field Trials", href: "#field" },
+    { label: "Company", href: "#press" },
   ],
-  cta: { label: "Talk to us", href: "#contact" },
+  cta: { label: "Contact", href: "#contact" },
 } as const;
 
 export const previewHero = {
-  kicker: `${hero.kicker} · ${brand.location}`,
-  /** One word to a line; the last carries the accent. */
-  lines: ["Autonomous", "threat"],
-  accent: "prediction.",
-  body: hero.body,
-  primary: { label: "Our technology", href: "#technology" },
-  secondary: { label: "Watch it fly", href: "#field" },
+  kicker: `${brand.product} · ${brand.location}`,
+  /** Set line by line; the last carries the accent. */
+  lines: ["Drone-based survey", "for suspected"],
+  accent: "minefields.",
+  body: `${brand.product} maps suspected hazards for specialist review before teams enter the area.`,
+  primary: { label: "Watch the field demo", href: "#field" },
+  secondary: { label: `Explore ${brand.product}`, href: "#clearlandmine" },
   feed: { num: "Feed 01", status: "Field trial · India" },
   video: {
     desktop: { src: `${MEDIA}/hero-desktop.mp4`, poster: `${MEDIA}/hero-desktop.jpg` },
     mobile: { src: `${MEDIA}/hero-mobile.mp4`, poster: `${MEDIA}/hero-mobile.jpg` },
   } satisfies Record<"desktop" | "mobile", PreviewClip>,
-  /** Recognitions a reader can check, set as a strip under the footage. */
-  proof: [
-    "Boeing BUILD 2026 · Winner",
-    "DPIIT-recognised",
-    "Startup India Seed Fund",
-    "nasscom DeepTech Club",
-    "Designed & built in India",
-  ],
+  /** The one recognition set under the buttons. */
+  marker: "Boeing BUILD 2026 · Winner",
 } as const;
 
 export const previewMission = mission;
@@ -66,16 +69,46 @@ export const previewMission = mission;
 export const previewStack = {
   id: "technology",
   title: ["Intelligence for", "the missions", "that matter."],
-  /** The two capabilities read by scrolling; the other two close the page as `reach`. */
-  chapters: technology.items.slice(0, 2) satisfies readonly PreviewChapter[],
-  reach: technology.items.slice(2) satisfies readonly PreviewChapter[],
+  /** The capabilities read by scrolling; who it serves and where it goes close the page as `reach`. */
+  chapters: [
+    { ...technology.items[0], visual: "swarm" },
+    { ...technology.items[1], visual: "fusion" },
+    {
+      title: "GPS-denied navigation",
+      body: "Holds position and track without satellite positioning, so the survey carries on where GPS is jammed, spoofed or absent.",
+      visual: feedClip("03"),
+    },
+    {
+      title: "Manned-unmanned teaming",
+      body: "Aircraft that work alongside crewed platforms and ground teams, taking the dull and dangerous legs of the mission.",
+      visual: feedClip("02"),
+    },
+  ] satisfies readonly PreviewChapter[],
+  reach: [
+    { ...technology.items[2], visual: "services" },
+    {
+      title: "Applications",
+      body:
+        "Dual-use by design: humanitarian mine action first, and the same detection stack for port and logistics security, industrial site inspection, and agricultural and wildlife protection.",
+      visual: "sectors",
+    },
+  ] satisfies readonly PreviewChapter[],
+  /** Service insignia sit above each name; paramilitary forces have no single crest. */
   services: [
-    { domain: "Land", name: "Army" },
-    { domain: "Air", name: "Air Force" },
-    { domain: "Sea", name: "Navy & Coast Guard" },
-    { domain: "Border", name: "Paramilitary forces" },
+    { domain: "Land", name: "Army", logos: [{ src: "/logos/indian-army.png", alt: "Indian Army" }] },
+    { domain: "Air", name: "Air Force", logos: [{ src: "/logos/indian-air-force.png", alt: "Indian Air Force" }] },
+    {
+      domain: "Sea",
+      name: "Navy & Coast Guard",
+      logos: [
+        { src: "/logos/indian-navy.png", alt: "Indian Navy" },
+        { src: "/logos/indian-coast-guard.png", alt: "Indian Coast Guard" },
+      ],
+    },
+    { domain: "Border", name: "Paramilitary forces", logos: [] },
   ],
-  sectors: ["Ports & logistics", "Industrial inspection", "Agriculture & wildlife"],
+  /** The first is the lead application and is set larger. */
+  sectors: ["Humanitarian mine action", "Ports & logistics", "Industrial inspection", "Agriculture & wildlife"],
   fusionChannels: ["Channel A", "Channel B", "Channel C", "Fused"],
   fusionLabel: "Three noisy sensor channels merging into one clean contact",
   illustrative: "Illustrative",
@@ -85,11 +118,17 @@ export const previewClearLandMine = {
   id: "clearlandmine",
   crisis,
   approach,
+  steps: [
+    { step: "Survey", title: "The aircraft surveys the suspected area" },
+    { step: "Detect", title: "AI-assisted detection flags suspected hazards" },
+    { step: "Map", title: "Flagged locations go to specialists for review" },
+  ],
+  caveat: "A flagged location is not a clearance decision.",
 } as const;
 
 export const previewField = {
   id: "field",
-  title: "From the field.",
+  title: "Field trials across terrains.",
   feeds: [
     { num: "Feed 02", label: "Dusk sortie", src: `${MEDIA}/feeds/feed-02.mp4`, poster: `${MEDIA}/feeds/feed-02.jpg`, alt: "Hexacopter in flight over open ground at dusk" },
     { num: "Feed 03", label: "Broken ground", src: `${MEDIA}/feeds/feed-03.mp4`, poster: `${MEDIA}/feeds/feed-03.jpg`, alt: "Hexacopter over a rutted dirt track" },

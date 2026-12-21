@@ -16,7 +16,7 @@ export default function Reach() {
           <Reveal key={c.title} delay={i * 90} className="bg-night">
             <article className="flex h-full flex-col">
               <div className="transect relative aspect-[4/3] overflow-hidden border-b border-line bg-night">
-                <ChapterVisual index={first + i} />
+                <ChapterVisual chapter={c} />
               </div>
               <div className="p-8 md:p-10">
                 <span className="font-mono text-[13px] text-survey">{pad(first + i + 1)}</span>

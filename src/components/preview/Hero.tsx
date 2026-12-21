@@ -33,8 +33,9 @@ export default function Hero() {
         >
           <div className="max-w-[820px] pb-14 pt-24 max-md:flex max-md:flex-col max-md:pb-10 max-md:pt-[72px]">
             <p className={`${LABEL} mb-8 text-survey`}>■ {h.kicker}</p>
+            {/* Headline kept smaller than the footage, so the aircraft carries the screen. */}
             <h1
-              className={`${CONDENSED} text-[clamp(72px,10.5vw,168px)] tracking-[-0.01em] text-bone`}
+              className={`${CONDENSED} text-[clamp(52px,6.8vw,112px)] tracking-[-0.01em] text-bone`}
             >
               {h.lines.map((line) => (
                 <span key={line} className="block">
@@ -61,21 +62,12 @@ export default function Hero() {
                 {h.secondary.label} →
               </a>
             </div>
+            <p className={`${LABEL} mt-6 text-bone-muted`}>
+              <span className="text-survey">★ </span>
+              {h.marker}
+            </p>
           </div>
         </div>
-      </div>
-
-      <div className="border-t border-line">
-        <ul
-          className={`${COLUMN} ${LABEL} flex flex-wrap gap-x-12 gap-y-4 py-[22px] text-bone-muted`}
-        >
-          {h.proof.map((item, i) => (
-            <li key={item}>
-              {i === 0 && <span className="text-survey">★ </span>}
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
