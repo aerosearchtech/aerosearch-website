@@ -55,7 +55,9 @@ export const metadata: Metadata = {
     title: brand.full,
     description: "Building an autonomous threat prediction platform.",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: brand.full }],
   },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {

@@ -49,7 +49,7 @@ export default function Press() {
   const { featured } = press;
 
   return (
-    <section id={press.id} className="relative border-t border-line py-24 md:py-36">
+    <section id={press.id} className="relative border-t border-line py-20 md:py-28">
       <div className="shell">
         <Reveal>
           <SectionHeading eyebrow={press.kicker} title={press.title} />

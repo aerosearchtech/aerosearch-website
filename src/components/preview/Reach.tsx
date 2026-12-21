@@ -10,12 +10,12 @@ export default function Reach() {
   // Numbered and pictured after the scrolling chapters, so the four still count as one set.
   const first = s.chapters.length;
   return (
-    <section className={`${COLUMN} py-24 md:py-32`}>
+    <section className={`${COLUMN} pb-20 md:pb-28`}>
       <div className="grid gap-px border border-line bg-line md:grid-cols-2">
         {s.reach.map((c, i) => (
           <Reveal key={c.title} delay={i * 90} className="bg-night">
             <article className="flex h-full flex-col">
-              <div className="transect relative aspect-[4/3] overflow-hidden border-b border-line bg-night">
+              <div className="transect relative aspect-square overflow-hidden border-b border-line bg-night md:aspect-[4/3]">
                 <ChapterVisual chapter={c} />
               </div>
               <div className="p-8 md:p-10">

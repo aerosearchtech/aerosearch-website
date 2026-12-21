@@ -16,10 +16,9 @@ export default function FieldReel() {
               <figure className="relative aspect-[9/16] overflow-hidden border border-line bg-night">
                 <Loop clip={feed} alt={feed.alt} />
                 <figcaption
-                  className={`${LABEL} ${GLASS} absolute inset-x-2 bottom-2 flex justify-between gap-2 px-2.5 py-2 text-[10px] tracking-[0.16em] text-bone-soft`}
+                  className={`${LABEL} ${GLASS} absolute bottom-2 left-2 whitespace-nowrap px-2.5 py-2 text-[10px] tracking-[0.16em] text-bone-soft`}
                 >
-                  <span>{feed.num}</span>
-                  <span className="text-right">{feed.label}</span>
+                  {feed.num}
                 </figcaption>
               </figure>
             </Reveal>

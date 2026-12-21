@@ -47,22 +47,7 @@ export default function Hero() {
             <p className="mt-8 max-w-[560px] text-lg leading-relaxed text-bone-soft max-md:mt-auto max-md:text-base md:text-[19px]">
               {h.body}
             </p>
-            {/* Frosted buttons: the footage shows through without competing with the copy. */}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={h.primary.href}
-                className="bg-bone/85 px-7 py-[18px] text-[15px] font-semibold text-night backdrop-blur-xl transition-colors hover:bg-survey"
-              >
-                {h.primary.label}
-              </a>
-              <a
-                href={h.secondary.href}
-                className={`${GLASS} px-7 py-[18px] text-[15px] text-bone transition-colors hover:bg-night/60`}
-              >
-                {h.secondary.label} →
-              </a>
-            </div>
-            <p className={`${LABEL} mt-6 text-bone-muted`}>
+            <p className={`${LABEL} mt-8 text-bone-muted`}>
               <span className="text-survey">★ </span>
               {h.marker}
             </p>

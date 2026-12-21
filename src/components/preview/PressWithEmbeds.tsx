@@ -6,7 +6,7 @@ export default function PressWithEmbeds() {
   return (
     <>
       <Press />
-      <div className="shell -mt-12 pb-24 md:-mt-20 md:pb-36">
+      <div className="shell -mt-12 pb-12 md:-mt-16 md:pb-16">
         <PressEmbeds />
       </div>
     </>

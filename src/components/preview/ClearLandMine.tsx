@@ -1,11 +1,12 @@
 import GlobeMount from "@/components/three/GlobeMount";
 import Reveal from "@/components/ui/Reveal";
 import { previewClearLandMine as c } from "@/theme/preview";
+import StepPlate from "./StepPlate";
 import { COLUMN, CONDENSED, LABEL } from "./styles";
 
 /** The flagship programme: the scale of the problem, then survey, detect, map. */
 export default function ClearLandMine() {
-  const { crisis, approach, steps } = c;
+  const { crisis, approach, steps, statTones } = c;
   return (
     <section id={c.id} className={`${COLUMN} py-28 md:py-36`}>
       <Reveal>
@@ -24,7 +25,8 @@ export default function ClearLandMine() {
           {crisis.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="bg-night">
               <div className="flex h-full flex-col gap-4 p-6 md:p-8">
-                <dt className={`${CONDENSED} text-[clamp(48px,5vw,80px)] leading-none text-bone`}>{s.value}</dt>
+                <span className={`h-1 w-10 ${statTones[i].bar}`} aria-hidden />
+                <dt className={`${CONDENSED} whitespace-nowrap text-[clamp(36px,5vw,80px)] leading-none ${statTones[i].text}`}>{s.value}</dt>
                 <dd className="text-[15px] leading-snug text-bone-muted">{s.label}</dd>
               </div>
             </Reveal>
@@ -40,16 +42,20 @@ export default function ClearLandMine() {
       <ol className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
         {steps.map((s, i) => (
           <Reveal key={s.step} delay={i * 90} className="bg-soil">
-            <li className="flex h-full flex-col gap-4 p-8 md:p-10">
-              <span className={`${LABEL} text-survey`}>
-                0{i + 1} · {s.step}
-              </span>
-              <span className={`${CONDENSED} text-[32px] font-semibold leading-none text-bone`}>{s.title}</span>
+            <li className="flex h-full flex-col">
+              <div className="relative aspect-[4/3] border-b border-line bg-night">
+                <StepPlate index={i} label={s.title} />
+              </div>
+              <div className="flex flex-col gap-4 p-6 md:p-8">
+                <span className={`${LABEL} text-survey`}>
+                  0{i + 1} · {s.step}
+                </span>
+                <span className={`${CONDENSED} text-[28px] font-semibold leading-none text-bone md:text-[32px]`}>{s.title}</span>
+              </div>
             </li>
           </Reveal>
         ))}
       </ol>
-      <p className="mt-4 font-mono text-[11px] text-bone-faint">{c.caveat}</p>
     </section>
   );
 }
