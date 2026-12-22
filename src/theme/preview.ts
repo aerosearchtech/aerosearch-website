@@ -141,6 +141,5 @@ export const previewContact = {
   title: "Get in touch.",
   /** The button and the QR lead to the same page. */
   link: { label: "Connect with us", href: "https://aerosearchtech.carrd.co/" },
-  /** Shown on a laptop only; a phone cannot scan its own screen. */
   qr: { src: "/contact-qr.svg", alt: "QR code linking to aerosearchtech.carrd.co", caption: "Scan to connect" },
 } as const;

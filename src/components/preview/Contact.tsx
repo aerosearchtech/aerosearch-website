@@ -9,7 +9,7 @@ export default function Contact() {
       <div className={`${COLUMN} py-24 md:py-32`}>
         <Reveal>
           <h2 className={`${CONDENSED} text-[clamp(56px,8vw,128px)] text-bone`}>{c.title}</h2>
-          <div className="mt-12 flex items-end gap-10">
+          <div className="mt-12 flex flex-col items-start gap-6 md:flex-row md:items-end md:gap-10">
             <a
               href={c.link.href}
               target="_blank"
@@ -18,8 +18,8 @@ export default function Contact() {
             >
               {c.link.label} ↗
             </a>
-            <span className={`${LABEL} pb-4 text-[10px] text-bone-faint max-md:hidden`}>or</span>
-            <figure className="max-md:hidden">
+            <span className={`${LABEL} text-[10px] text-bone-faint md:pb-4`}>or</span>
+            <figure>
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, vector file */}
               <img src={c.qr.src} alt={c.qr.alt} className="block w-48" />
               <figcaption className={`${LABEL} mt-3 text-[10px] text-bone-faint`}>{c.qr.caption}</figcaption>
