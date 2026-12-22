@@ -16,7 +16,7 @@ export default function Stack() {
             <Reveal key={c.title} delay={i * 80} className="bg-soil">
               <li className="flex h-full flex-col p-6 md:p-10">
                 <span className="font-mono text-[13px] text-survey">{pad(i + 1)}</span>
-                <StackIcon name={c.icon} className="mt-8 h-10 w-10 text-survey md:h-14 md:w-14" />
+                <StackIcon name={c.icon} className="mt-8 h-14 w-14 text-survey md:h-20 md:w-20" />
                 <h3 className={`${CONDENSED} mt-8 text-2xl font-semibold leading-none text-bone md:text-4xl`}>{c.title}</h3>
               </li>
             </Reveal>

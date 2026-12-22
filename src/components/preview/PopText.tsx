@@ -1,5 +1,5 @@
 /** Seconds between one letter appearing and the next. */
-const STAGGER = 0.05;
+const STAGGER = 0.11;
 
 /**
  * Order in which the letters appear: a fixed shuffle (seeded, so the server

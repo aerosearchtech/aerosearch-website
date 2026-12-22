@@ -292,6 +292,11 @@ export type PressEmbed = {
   /** Canonical post, for readers who would rather open it on the platform. */
   readonly href: string;
   readonly caption: string;
+  /**
+   * Our own card in place of the frame, for platforms whose embed cuts off its
+   * own text. The image is saved from the post; the excerpt is quoted from it.
+   */
+  readonly card?: { readonly image: string; readonly alt: string; readonly excerpt: string };
 };
 
 export const press = {
@@ -349,12 +354,24 @@ export const press = {
         src: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7535939331287449600",
         href: "https://www.linkedin.com/posts/aerosearchtech_slush-helsinki-nordics-activity-7535939331287449600-yph9",
         caption: "LinkedIn · Aerosearch Technologies",
+        card: {
+          image: "/press/slush-helsinki.jpg",
+          alt: "The Aerosearch team with the Ambassador of India to Finland in Helsinki",
+          excerpt:
+            "A quick highlight during Slush week in Helsinki - sitting down with the Hon'ble Hemant Kotalwar, Ambassador of India to Finland, gave us a reality check that no conference panel ever does.",
+        },
       },
       {
         title: "IITM Incubation Cell on the Boeing BUILD 5.0 win",
         src: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7525510239211958272",
         href: "https://www.linkedin.com/posts/iitm-incubation-cell_build-aerosearch-iitmic-activity-7525510239211958272-1EXu",
         caption: "LinkedIn · IITM Incubation Cell",
+        card: {
+          image: "/press/iitm-build.jpg",
+          alt: "IITM Incubation Cell congratulations card for the Boeing BUILD 5.0 winners",
+          excerpt:
+            "IITM Incubation Cell congratulates Aerosearch Technologies Private Limited on being one of the winners of the Boeing BUILD 5.0 National Finals!",
+        },
       },
       {
         title: "JITO JIIF on Aerosearch Technologies at ILLUMIN8",
@@ -367,6 +384,12 @@ export const press = {
         src: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7414543225736273920",
         href: "https://www.linkedin.com/posts/iitmandicatalyst_iitmandicatalyst-iitmandi-humancomputerinteraction-activity-7414543225736273920-FSmF",
         caption: "LinkedIn · IIT Mandi Catalyst",
+        card: {
+          image: "/press/iit-mandi-hst.jpg",
+          alt: "Himalayan Startup Trek 2025-26 Grand Challenge finale winners at IIT Mandi",
+          excerpt:
+            "2nd Place: Aerosearch Technologies. AeroSearch Technologies has developed a groundbreaking drone-based solution for landmine detection in India's conflict zones.",
+        },
       },
     ] satisfies readonly PressEmbed[],
   },
@@ -441,6 +464,48 @@ export const partners = {
       width: 152,
       height: 54,
       displayHeight: 44,
+    },
+    {
+      name: "T-Hub",
+      src: "/logos/t-hub.png",
+      width: 527,
+      height: 439,
+      displayHeight: 52,
+    },
+    {
+      name: "Slush",
+      src: "/logos/slush.svg",
+      width: 300,
+      height: 100,
+      displayHeight: 34,
+    },
+    {
+      name: "MeitY Startup Hub",
+      src: "/logos/meity-startup-hub.png",
+      width: 323,
+      height: 268,
+      displayHeight: 58,
+    },
+    {
+      name: "IIT Madras",
+      src: "/logos/iit-madras.png",
+      width: 272,
+      height: 60,
+      displayHeight: 46,
+    },
+    {
+      name: "i-Hub Gujarat",
+      src: "/logos/i-hub-gujarat.png",
+      width: 288,
+      height: 116,
+      displayHeight: 44,
+    },
+    {
+      name: "Business Finland",
+      src: "/logos/business-finland.svg",
+      width: 119,
+      height: 50,
+      displayHeight: 36,
     },
   ] satisfies readonly Partner[],
 } as const;

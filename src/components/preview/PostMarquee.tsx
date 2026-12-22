@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { press } from "@/theme/content";
+import PostCard from "./PostCard";
 import { LABEL } from "./styles";
 import { useMedia, useMotion } from "./useMedia";
 
@@ -9,17 +10,23 @@ import { useMedia, useMotion } from "./useMedia";
 const PASS = 70;
 /** Seconds each post holds on a phone before the next slides in. */
 const HOLD = 4;
-/** One card plus its gap; must match the figure's w-[330px] mr-4. */
-const CARD = "(330px + 1rem)";
+/** One post's size; the Instagram frame needs at least this to show the reel whole. */
+const POST = { width: 400, height: 640 };
+/** Space between cards, in px; matches mr-4. */
+const GAP = 16;
 
 /**
  * The posts in one row. On a laptop it drifts continuously; on a phone it
  * steps one post at a time. Hovering pauses it; so does a tap, including a tap
  * into a post, which moves focus into its frame and blurs the window, the only
  * signal a cross-origin frame gives. Reduced motion leaves a row to swipe.
+ * Where the screen is narrower than a post, each post is scaled down whole
+ * rather than clipped. LinkedIn posts are our own cards (see PostCard).
  */
 export default function PostMarquee() {
   const track = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(1);
   const [held, setHeld] = useState(false);
   const phone = useMedia("(max-width: 767px)") === true;
   const motion = useMotion();
@@ -47,6 +54,15 @@ export default function PostMarquee() {
     setStep(0);
   };
 
+  // Shrink posts to the row's width when it is narrower than one post.
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setFit(Math.min(1, el.clientWidth / POST.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   useEffect(() => {
     const onBlur = () => setHeld(track.current?.contains(document.activeElement) ?? false);
     const onFocus = () => setHeld(false);
@@ -60,34 +76,20 @@ export default function PostMarquee() {
 
   const row = (copy: number) =>
     press.embeds.items.map((item) => (
-      <figure key={`${item.src}-${copy}`} className="mr-4 flex w-[330px] shrink-0 flex-col border border-line bg-night">
-        <figcaption className="border-b border-line">
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={copy ? -1 : undefined}
-            className={`${LABEL} flex items-center justify-between gap-3 px-4 py-3 text-[10px] text-bone-faint transition-colors hover:text-bone`}
-          >
-            {item.caption}
-            <span aria-hidden>↗</span>
-          </a>
-        </figcaption>
-        <iframe src={item.src} title={item.title} loading="lazy" className="h-[560px] w-full border-0 bg-soil" />
-      </figure>
+      <PostCard key={`${item.src}-${copy}`} item={item} size={POST} fit={fit} copy={copy > 0} />
     ));
 
   return (
     <div className="mt-20">
       <h3 className={`${LABEL} text-[10px] text-bone-faint`}>{press.embeds.heading}</h3>
-      <div className="group mt-6 overflow-hidden motion-reduce:overflow-x-auto">
+      <div ref={frame} className="group mt-6 overflow-hidden motion-reduce:overflow-x-auto">
         <div
           ref={track}
           onPointerDown={() => setHeld((h) => !h)}
           onTransitionEnd={onSlid}
           style={
             phone && motion
-              ? { transform: `translateX(calc(${-step} * ${CARD}))`, transition: snap ? "none" : "transform 0.7s ease" }
+              ? { transform: `translateX(${-step * (POST.width * fit + GAP)}px)`, transition: snap ? "none" : "transform 0.7s ease" }
               : { animationDuration: `${PASS}s` }
           }
           className={`flex w-max md:animate-marquee md:group-hover:[animation-play-state:paused] motion-reduce:animate-none ${

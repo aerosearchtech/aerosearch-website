@@ -4,7 +4,7 @@
  * Wherever the previous design already says something, this file re-exports
  * it rather than restating it, so the two can only differ in layout.
  */
-import { approach, brand, crisis, horizon, mission, technology } from "@/theme/content";
+import { approach, brand, contact, crisis, horizon, mission, technology } from "@/theme/content";
 
 /** Where the edited footage lives under public/. */
 const MEDIA = "/preview";
@@ -51,7 +51,6 @@ export const previewNav = {
 export const previewHero = {
   /** One word to a line; the last carries the accent. */
   lines: ["Autonomous", "threat", "prediction."],
-  feed: { num: "Feed 01", status: "Field trial · India" },
   video: {
     desktop: { src: `${MEDIA}/hero-desktop.mp4`, poster: `${MEDIA}/hero-desktop.jpg` },
     mobile: { src: `${MEDIA}/hero-mobile.mp4`, poster: `${MEDIA}/hero-mobile.jpg` },
@@ -67,7 +66,7 @@ export const previewMission = {
 
 export const previewStack = {
   id: "technology",
-  title: "Technologies",
+  title: "Technology",
   /** The capabilities; who it serves and where it goes close the page as `reach`. */
   chapters: [
     { title: technology.items[0].title, icon: "swarm" },
@@ -107,6 +106,9 @@ export const previewClearLandMine = {
   id: "clearlandmine",
   crisis,
   approach,
+  /** Footage behind the approach band, full-bleed as in the hero. */
+  clip: { src: `${MEDIA}/sky.mp4`, poster: `${MEDIA}/sky.jpg` } satisfies PreviewClip,
+  clipAlt: "Hexacopter overhead against open sky",
   steps: [
     { step: "Survey", title: "The aircraft surveys the suspected area" },
     { step: "Detect", title: "AI-assisted detection flags suspected hazards" },
@@ -132,4 +134,13 @@ export const previewField = {
     { num: "Feed 06", ...feedClip("06"), alt: "Hexacopter hovering low over grass at dusk" },
     { num: "Feed 07", ...feedClip("07"), alt: "Aircraft over an open field" },
   ] satisfies readonly PreviewFeed[],
+} as const;
+
+export const previewContact = {
+  id: contact.id,
+  title: "Get in touch.",
+  /** The button and the QR lead to the same page. */
+  link: { label: "Connect with us", href: "https://aerosearchtech.carrd.co/" },
+  /** Shown on a laptop only; a phone cannot scan its own screen. */
+  qr: { src: "/contact-qr.svg", alt: "QR code linking to aerosearchtech.carrd.co", caption: "Scan to connect" },
 } as const;
