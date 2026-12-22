@@ -63,10 +63,10 @@ const config: Config = {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
-        // One headline letter rising out of its line's mask.
-        "letter-rise": {
-          from: { opacity: "0", transform: "translateY(105%)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+        // One headline letter popping into place.
+        "letter-pop": {
+          from: { opacity: "0", transform: "scale(0.4)" },
+          to: { opacity: "1", transform: "scale(1)" },
         },
       },
       animation: {
@@ -78,7 +78,7 @@ const config: Config = {
         // `both` keeps it invisible through the delay, so a scene that arrives
         // quickly never flashes a loader on its way in.
         "hold-in": "hold-in 0.35s ease-out 0.25s both",
-        "letter-rise": "letter-rise 0.9s cubic-bezier(0.16,1,0.3,1) both",
+        "letter-pop": "letter-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) both",
         // Slide change in the deck viewer: the same fade, without the wait.
         "slide-in": "hold-in 0.3s ease-out both",
       },

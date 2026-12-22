@@ -1,22 +1,23 @@
 import Reveal from "@/components/ui/Reveal";
 import { previewStack as s } from "@/theme/preview";
+import StackIcon from "./StackIcon";
 import { COLUMN, CONDENSED } from "./styles";
 
 const pad = (n: number): string => String(n).padStart(2, "0");
 
-/** The capabilities, numbered, in a plain grid. */
+/** The capabilities, numbered, each with its glyph. */
 export default function Stack() {
   return (
     <section id={s.id} className="border-y border-line bg-soil">
       <div className={`${COLUMN} py-24 md:py-32`}>
         <h2 className={`${CONDENSED} mb-14 text-[clamp(48px,6vw,96px)] text-bone`}>{s.title}</h2>
-        <ol className="grid gap-px border border-line bg-line md:grid-cols-2">
+        <ol className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
           {s.chapters.map((c, i) => (
             <Reveal key={c.title} delay={i * 80} className="bg-soil">
-              <li className="flex h-full flex-col p-8 md:p-10">
+              <li className="flex h-full flex-col p-6 md:p-10">
                 <span className="font-mono text-[13px] text-survey">{pad(i + 1)}</span>
-                <h3 className={`${CONDENSED} mt-4 text-4xl font-semibold leading-none text-bone md:text-5xl`}>{c.title}</h3>
-                <p className="mt-4 max-w-[440px] text-base leading-relaxed text-bone-muted">{c.body}</p>
+                <StackIcon name={c.icon} className="mt-8 h-10 w-10 text-survey md:h-14 md:w-14" />
+                <h3 className={`${CONDENSED} mt-8 text-2xl font-semibold leading-none text-bone md:text-4xl`}>{c.title}</h3>
               </li>
             </Reveal>
           ))}

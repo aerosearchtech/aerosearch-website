@@ -4,7 +4,7 @@
  * Wherever the previous design already says something, this file re-exports
  * it rather than restating it, so the two can only differ in layout.
  */
-import { approach, brand, crisis, mission, technology } from "@/theme/content";
+import { approach, brand, crisis, horizon, mission, technology } from "@/theme/content";
 
 /** Where the edited footage lives under public/. */
 const MEDIA = "/preview";
@@ -27,6 +27,9 @@ export type PreviewChapter = {
   readonly body: string;
 };
 
+/** The glyph drawn beside each capability; see StackIcon. */
+export type StackIconName = "swarm" | "fusion" | "gnss" | "mumt";
+
 /** A closing card and the typographic plate it carries. */
 export type PreviewReach = PreviewChapter & { readonly visual: "services" | "sectors" };
 
@@ -46,7 +49,6 @@ export const previewNav = {
 } as const;
 
 export const previewHero = {
-  kicker: `${brand.product} · ${brand.location}`,
   /** One word to a line; the last carries the accent. */
   lines: ["Autonomous", "threat", "prediction."],
   feed: { num: "Feed 01", status: "Field trial · India" },
@@ -68,17 +70,11 @@ export const previewStack = {
   title: "Technologies",
   /** The capabilities; who it serves and where it goes close the page as `reach`. */
   chapters: [
-    technology.items[0],
-    technology.items[1],
-    {
-      title: "GPS-denied navigation",
-      body: "Holds position and track without satellite positioning, so the survey carries on where GPS is jammed, spoofed or absent.",
-    },
-    {
-      title: "Manned-unmanned teaming",
-      body: "Aircraft that work alongside crewed platforms and ground teams, taking the dull and dangerous legs of the mission.",
-    },
-  ] satisfies readonly PreviewChapter[],
+    { title: technology.items[0].title, icon: "swarm" },
+    { title: technology.items[1].title, icon: "fusion" },
+    { title: "GPS-denied navigation", icon: "gnss" },
+    { title: "Manned-unmanned teaming", icon: "mumt" },
+  ] satisfies readonly { title: string; icon: StackIconName }[],
   reach: [
     { ...technology.items[2], visual: "services" },
     {
@@ -88,13 +84,23 @@ export const previewStack = {
       visual: "sectors",
     },
   ] satisfies readonly PreviewReach[],
-  /** The three services, insignia above each name, set in one row. */
-  services: [
-    { domain: "Land", name: "Army", logo: "/logos/indian-army.png", alt: "Indian Army" },
-    { domain: "Air", name: "Air Force", logo: "/logos/indian-air-force.png", alt: "Indian Air Force" },
-    { domain: "Sea", name: "Navy", logo: "/logos/indian-navy.png", alt: "Indian Navy" },
-  ],
+  /** The three services' insignia, set in one row over a single caption. */
+  services: {
+    caption: "Armed forces",
+    logos: [
+      { src: "/logos/indian-army.png", alt: "Indian Army" },
+      { src: "/logos/indian-air-force.png", alt: "Indian Air Force" },
+      { src: "/logos/indian-navy.png", alt: "Indian Navy" },
+    ],
+  },
   sectors: ["Ports & logistics", "Industrial inspection", "Agriculture & wildlife"],
+} as const;
+
+/** The road ahead, named and nothing more. */
+export const previewHorizon = {
+  id: horizon.id,
+  kicker: horizon.kicker,
+  title: "Threat prediction platform.",
 } as const;
 
 export const previewClearLandMine = {

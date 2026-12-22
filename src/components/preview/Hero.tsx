@@ -1,6 +1,6 @@
 import { previewHero } from "@/theme/preview";
 import HeroVideo from "./HeroVideo";
-import RiseText from "./RiseText";
+import PopText from "./PopText";
 import { COLUMN, CONDENSED, GLASS, LABEL } from "./styles";
 
 /**
@@ -33,13 +33,12 @@ export default function Hero() {
           className={`${COLUMN} relative flex min-h-[min(880px,calc(100svh-72px))] items-end max-md:min-h-[177.78vw] max-md:items-stretch`}
         >
           <div className="max-w-[820px] pb-14 pt-24 max-md:flex max-md:flex-col max-md:pb-10 max-md:pt-[72px]">
-            <p className={`${LABEL} mb-8 text-survey`}>■ {h.kicker}</p>
             {/* Headline kept smaller than the footage, so the aircraft carries the screen. */}
             <h1
               aria-label={h.lines.join(" ")}
               className={`${CONDENSED} text-[clamp(52px,6.8vw,112px)] tracking-[-0.01em] text-bone`}
             >
-              <RiseText lines={h.lines} accent={h.lines.length - 1} />
+              <PopText lines={h.lines} accent={h.lines.length - 1} />
             </h1>
           </div>
         </div>

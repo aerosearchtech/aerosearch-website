@@ -11,8 +11,6 @@ const PASS = 70;
 const HOLD = 4;
 /** One card plus its gap; must match the figure's w-[330px] mr-4. */
 const CARD = "(330px + 1rem)";
-/** Soft edges, so posts drift in and out rather than being cut. */
-const FADE = "linear-gradient(90deg, transparent, black 4%, black 96%, transparent)";
 
 /**
  * The posts in one row. On a laptop it drifts continuously; on a phone it
@@ -82,10 +80,7 @@ export default function PostMarquee() {
   return (
     <div className="mt-20">
       <h3 className={`${LABEL} text-[10px] text-bone-faint`}>{press.embeds.heading}</h3>
-      <div
-        className="group mt-6 overflow-hidden motion-reduce:overflow-x-auto"
-        style={{ maskImage: FADE, WebkitMaskImage: FADE }}
-      >
+      <div className="group mt-6 overflow-hidden motion-reduce:overflow-x-auto">
         <div
           ref={track}
           onPointerDown={() => setHeld((h) => !h)}
